@@ -1,4 +1,4 @@
-![test badge](https://github.com/Shadowald/learn-ci-starter/actions/workflows/ci.yml/badge.svg)
+![test badge](https://github.com/Shadowald/learn-cicd-starter/actions/workflows/ci.yml/badge.svg)
 
 # learn-cicd-starter (Notely)
 
