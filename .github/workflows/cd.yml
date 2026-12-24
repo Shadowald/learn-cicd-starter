@@ -8,6 +8,10 @@ jobs:
   deploy:
     name: Deploy
     runs-on: ubuntu-latest
+  
+    permissions:
+        contents: 'read'
+        id-token: 'write'
 
     steps:
       - name: Check out code
@@ -19,4 +23,18 @@ jobs:
           go-version: "1.27.1"
 
       - name: Build binary
-        run: scripts/buildprod.sh
+        run: scripts/buildprod.sh  
+    
+      - id: 'auth'
+        uses: 'google-github-actions/auth@v2'
+        with:
+          workload_identity_provider: 'projects/498577494797/locations/global/workloadIdentityPools/github/providers/my-repo'
+          service_account: 'cloud-run-deployer@notley-518611.iam.gserviceaccount.com'
+
+      - name: 'Set up Cloud SDK'
+        uses: 'google-github-actions/setup-gcloud@v3'
+        with:
+          version: '>= 363.0.0'
+
+      - name: 'Build and push Docker image'
+        run: gcloud builds submit --tag us-central1-docker.pkg.dev/notley-518611/notely-ar-repo/notely:latest .
